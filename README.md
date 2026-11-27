@@ -40,3 +40,9 @@ User sirf inputs/ aur nasheeds/ mein daalta hai. Har video ke baad inputs/ ki pi
 
 ## Analytics seekh (Nov 2026)
 IG Reels: shares aur pehle 2 s ka hook reach laate hain; skip rate 45-60% normal, 70% bura. Best: Imran Safdar be-niqab (111 shares), Mufti Rashid topics. Naya hook sawal/hairat wala, aakhir mein 'share karein' CTA. Video 9: IG 415, YT 125, TikTok 90 views.
+
+## Nasheed rule
+Har video mein nasheed RANDOM: `python3 tools/pick_nasheed.py DURATION out.wav` nasheeds/ se random file aur random hissa uthata hai (fade in/out ke saath). Phir -30 LUFS duck karo.
+
+## ready/ folder
+Har tayyar video ka <=30 MiB copy ready/video_NN_topic.mp4 mein push karo (chat mein bhejne ke bawajood). HQ master -> GitHub Release (file limit 100 MB). User yahin se download karta hai.
