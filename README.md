@@ -6,7 +6,9 @@ User speaks Roman Urdu, wants replies in Roman Urdu, does little himself, wants 
 - expose_video/  v2 pipeline: user voiceover + book/photo "reference" beats (content.py sentences, timing6.py alignment, render.py/render2.py frames, sfx.py).
 - reply_video/   v3/v4 pipeline: user screen-recorded clips (opponent / main / reference) with 1:1 stage, captions band, hook, stickers, grading (r3.py helpers, r4.py renderer, sfx3/4.py).
 - asr/           wh.py/wh2.py = local Whisper-small ONNX runner (model from GitHub release sherpa-onnx `asr-models`, file sherpa-onnx-whisper-small; run with onnxruntime). Phrase-level timestamps only.
-- assets/        user's own nasheed (nasheed_own.mp3, use 0..~145 s), pictures (Hadees 193 scan, Sahih Muslim cover, shrine, Mufti Hanif portrait, old-video thumbnail, Rafzi portrait).
+- inputs/        USER ka naya samaan (raw video, pics, locations.txt). Kaam ke baad pics assets/pics/ mein move.
+- nasheeds/      user ke nasheeds (nasheed_01_own.mp3 ...). Naya nasheed yahin.
+- assets/pics/   purani pictures (reuse): pictures (Hadees 193 scan, Sahih Muslim cover, shrine, Mufti Hanif portrait, old-video thumbnail, Rafzi portrait).
 - notes/PROGRESS_LOG.md  history of every version and error.
 
 ## Start of any new video (checklist)
@@ -31,3 +33,10 @@ Use expose_video/: write sentences in content.py, transcribe the voice (asr), bu
 
 ## Never
 Engr. Muhammad Ali Mirza clips were forbidden in the first (expose) video; later reply videos used them because the user supplied and asked. Do not use a friend's clips without his written/clear permission note. Sahih Muslim cover must not appear in a closing scene that calls Imam Muslim "our imam". No Urdu-script captions (no Nastaliq font available) unless a font is provided.
+
+
+## Folder rule (user ka hukm)
+User sirf inputs/ aur nasheeds/ mein daalta hai. Har video ke baad inputs/ ki pics ko assets/pics/ mein move karo (git mv), notes/PROGRESS_LOG.md update, commit, push. Agar user kuch input dena bhool jaye to assets/pics/ aur nasheeds/ se purana samaan khud uthao.
+
+## Analytics seekh (Nov 2026)
+IG Reels: shares aur pehle 2 s ka hook reach laate hain; skip rate 45-60% normal, 70% bura. Best: Imran Safdar be-niqab (111 shares), Mufti Rashid topics. Naya hook sawal/hairat wala, aakhir mein 'share karein' CTA. Video 9: IG 415, YT 125, TikTok 90 views.
