@@ -76,3 +76,12 @@ v9 = v8 + sound effects (sfx.py -> sfx.wav, mixed -13dB, ducked by voice)
 - Check for mistakes BEFORE sending: play-through frame review at many points, caption/face overlap, cut frames (bandicam VFR: cut with ffmpeg first), sizes.
 - Save credits/limit: avoid repeated full renders (each ~20min); fix everything in one pass; test dbg frames first; don't over-narrate.
 - Big files: chat <=30MiB, Drive connector <=10MB each way, Bash can't reach vidIQ storage (storage.googleapis.com 403). Only route: user connects GitHub (gh not linked) -> release assets; or user shares link on an allowed host. vidiq_file_upload picker used for user->vidIQ only.
+
+## v12 (2026-11-29): Tirmizi "hasan" reply, voiceover + hawale + opponent clip
+- Input: 1080p screen recording (opp clip, 39 s; player area crop=1216x718 at x309,y267), VO wav 93.7 s, 8 pics, locations.txt (use clip 0:10-0:21 and 0:27-0:34).
+- Renderer: expose_video/render5.py (hook 3.2 s on frozen clip frame -> clip 18 s with own audio inserted at VO 3.2 -> VO scenes: portrait, shrine, covers, page zoom with highlighted hand-marked line). Work dir had oppAB.mp4 (cropped cut clips concat), pics/. Render 1440x2560 took ~12 min.
+- Audio: VO + clip loudnorm -15, nasheed (random, -30 LUFS, silent during clip, ducked), sfx4 style, alimiter 0.95, volume 0.88.
+- Captions: VO from Whisper-small + justtranscribe (agree). Clip captions only 0-3.7 s and 14-18 s (middle unclear, uncaptioned). VO says "Imam Zaili" for Nasbur Raya (Whisper), "Imam Zahabi" for Mizan.
+- Portrait pic (blue turban) is NOT the man in the clip; shown unlabeled.
+- Output: ready/video_12_tirmizi_hasan.mp4 (28.4 MiB), HQ 113 MB master in GitHub Release v12.
+- Used inputs moved to assets/pics and assets/clips.
