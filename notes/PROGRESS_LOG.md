@@ -83,5 +83,5 @@ v9 = v8 + sound effects (sfx.py -> sfx.wav, mixed -13dB, ducked by voice)
 - Audio: VO + clip loudnorm -15, nasheed (random, -30 LUFS, silent during clip, ducked), sfx4 style, alimiter 0.95, volume 0.88.
 - Captions: VO from Whisper-small + justtranscribe (agree). Clip captions only 0-3.7 s and 14-18 s (middle unclear, uncaptioned). VO says "Imam Zaili" for Nasbur Raya (Whisper), "Imam Zahabi" for Mizan.
 - Portrait pic (blue turban) is NOT the man in the clip; shown unlabeled.
-- Output: ready/video_12_tirmizi_hasan.mp4 (28.4 MiB), HQ 113 MB master in GitHub Release v12.
+- Output: ready/video_12_tirmizi_hasan.mp4 (28.4 MiB), HQ 66 MiB 1440x2560 master ready/video_12_tirmizi_hasan_HQ.mp4 (releases blocked in this session type).
 - Used inputs moved to assets/pics and assets/clips.
