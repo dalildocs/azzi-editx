@@ -92,3 +92,5 @@ v9 = v8 + sound effects (sfx.py -> sfx.wav, mixed -13dB, ducked by voice)
 - Render pipeline unchanged (render5.py, V5 work dir with oppAB.mp4 + pics/). Old clips/VO/locations deleted from repo on user's request (oppAB must be re-cut from a new source if re-rendering).
 - Delivered ONLY via GitHub ready/ (not chat) to save credits: ready/video_12_tirmizi_hasan.mp4 (28.5 MiB) and _HQ.mp4 (65 MiB).
 - User rule: after each video delete old locations.txt/videos/voiceovers; keep images in assets/pics.
+
+## Cleanup (2026-11-29): videos ready/ se hata di (user ne download kar li), SKILL_azzi.md aur __pycache__ hata diye, .gitignore add, README mein naye rules. Note: .git history ~247 MB (purani videos); history rewrite sirf user ki ijazat se.

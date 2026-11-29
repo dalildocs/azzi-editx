@@ -8,7 +8,7 @@ User speaks Roman Urdu, wants replies in Roman Urdu, does little himself, wants 
 - asr/           wh.py/wh2.py = local Whisper-small ONNX runner (model from GitHub release sherpa-onnx `asr-models`, file sherpa-onnx-whisper-small; run with onnxruntime). Phrase-level timestamps only.
 - inputs/        USER ka naya samaan (raw video, pics, locations.txt). Kaam ke baad pics assets/pics/ mein move.
 - nasheeds/      user ke nasheeds (nasheed_01_own.mp3 ...). Naya nasheed yahin.
-- assets/pics/   purani pictures (reuse): pictures (Hadees 193 scan, Sahih Muslim cover, shrine, Mufti Hanif portrait, old-video thumbnail, Rafzi portrait).
+- assets/pics/   purani pictures (reuse): hadees scans (193, Tirmizi 257), kitab covers + marked pages, shrine, portraits. Sirf IMAGES yahan rehti hain; purani videos/voiceovers/locations.txt delete hoti hain.
 - notes/PROGRESS_LOG.md  history of every version and error.
 
 ## Start of any new video (checklist)
@@ -22,7 +22,7 @@ User speaks Roman Urdu, wants replies in Roman Urdu, does little himself, wants 
 8. Audio: dialogue loudnorm about -15..-16 LUFS with light compression; nasheed -30 LUFS sidechain-ducked by voice; SFX volume 0.3; final alimiter 0.95 then volume 0.88.
 9. Render ONCE after 5-8 debug stills (r4.py dbg t1 t2 ...). A 141 s 1440x2560 render takes about 21 min on 2 CPUs: do not redo casually. Output size for chat must be <=30 MiB (2-pass x264 ~1500 kbps).
 10. Quality honesty: Bandicam sources were 776x440; upscaling cannot create detail. Ask user to record at 1080p+ and play the source at 1080p.
-11. Deliver with SendUserFile (<=30 MiB). Larger files: GitHub release asset in the private repo.
+11. Deliver: video chat mein NAHI bhejna (user ka hukm, credit waste). Seedha GitHub ready/ mein push: video_NN_topic.mp4 (<=30 MiB) + video_NN_topic_HQ.mp4 (<95 MB; releases blocked). Chat mein sirf summary.
 12. Publish only when user says publish. vidIQ MCP: vidiq_file_upload picker -> vidiq_social_post_draft_create (media uploadId) -> vidiq_social_post_publish. YouTube needs a one-time verification link the USER opens (tick all boxes). TikTok needs privacyLevel, allowComment, musicUsageConfirmed from the user. Instagram Reel needs business/creator account (connected). Check status with vidiq_social_post_status, do not republish.
 13. Update notes/PROGRESS_LOG.md (and commit) at the end of every video.
 
@@ -46,3 +46,13 @@ Har video mein nasheed RANDOM: `python3 tools/pick_nasheed.py DURATION out.wav` 
 
 ## ready/ folder
 Har tayyar video ka <=30 MiB copy ready/video_NN_topic.mp4 mein push karo (chat mein bhejne ke bawajood). HQ master -> GitHub Release (file limit 100 MB). User yahin se download karta hai.
+
+
+## Naya seekha (v12, Nov 2026) - lazmi rules
+- Frames kam na hon: har 2-3 s mein NAYA visual. Jo cheez bolte hain uska visual lagao: hadees ki image (zoom + highlight line), 'research' = magnifier, 'chanda' = chanda box/sikke/notes/paison ki thailiyan, 'zaeef/hasan/mauzu' = stamp slam, 'narmi' = meter, 'kamzor sanad' = toota chain, 'dhoka' = warning, 'live' = play button, 'ghumana' = ghoomte teer, aakhir mein share icon. Yeh sab expose_video/icons5.py mein khud-drawn animated scenes hain.
+- Emoji nahi (server par emoji font nahi, bina animation ke buray lagte hain). Naye icon ke liye icons5.py mein draw karo.
+- Mixed type (opponent clip + VO + hawale): pehle 3.2 s hook jamay hue clip frame par, phir clip original awaz ke saath insert (VO ruka rehta hai), phir VO ke scenes (render5.py: SCENES list, vo time -> T()). Clip ka sirf andar wala player crop karo (screen recording ka browser hissa nahi). Jahan clip ki awaz saaf nahi wahan caption nahi.
+- Pages: peeli hand wali line par camera zoom + highlight bar (HANDS dict, 5th value = bar height). Chhoti images ko 2x Lanczos + sharpen.
+- Voiceover dheemi ho to loudnorm -15 + light compression; clip awaz bhi -15.
+- Har video ke baad: purani locations.txt, clips, VO delete (git rm), pics assets/pics mein, __pycache__ commit mat karo (.gitignore hai), pehle git pull --rebase (dirty ho to stash).
+- Naam wala label sirf jab pakka pata ho (portrait ki shakhsiyat clip wale se alag ho sakti hai).
