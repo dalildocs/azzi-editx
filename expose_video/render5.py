@@ -10,6 +10,7 @@ sys.path.insert(0, HERE + '/../reply_video')
 import cv2, numpy as np
 import r3 as R
 import r4 as R4
+import icons5 as IC
 from PIL import Image, ImageDraw
 
 W, H, FPS = 1080, 1920, 30
@@ -65,25 +66,27 @@ CH = build_chunks()
 # stickers: (vo time, label, bg, fg); vo time <3.2 stays, clip ones given in T directly via 'T' flag
 Y, G, RD, BL = (255, 214, 64), (96, 200, 90), (235, 64, 64), (70, 150, 255)
 DK, WH = (20, 20, 20), (255, 255, 255)
-STK_VO = [(0.5, 'VIDEO DEKHEIN', RD, WH), (5.2, 'ZAEEF RIWAYAT', RD, WH), (11.2, 'TIRMIZI: "HASAN"', Y, DK),
+STK_VO = [(0.5, 'VIDEO DEKHEIN', RD, WH), (10.6, 'JAMI TIRMIZI 257', G, DK),
           (29.0, 'FATAWA RAZVIYA', G, DK), (33.0, 'HAWALA 1', Y, DK), (35.6, 'HAWALA 2 (HANAFI)', BL, WH),
-          (38.0, 'BONUS HAWALA', G, DK), (44.2, 'TASAHUL = NARMI', Y, DK), (60.4, 'MAUZU HADEES?', RD, WH),
-          (73.6, 'DHOKA NA KHAYEIN', RD, WH), (84.6, 'LIVE YOUTUBE', RD, WH)]
+          (38.0, 'BONUS HAWALA', G, DK), (41.2, 'JILD 27 - SAFA 41', Y, DK), (55.0, 'NASBUR RAYA - SAFA 218', BL, WH),
+          (71.0, 'MIZAN - SAFA 416', Y, DK)]
 STK = [(T(a) + 0.05, l, b, f) for a, l, b, f in STK_VO]
 
 # ---------------- scenes (vo time) ----------------
-SCENES = [('portrait', 3.2, 10.0), ('clipface', 10.0, 19.0), ('portrait', 19.0, 24.5), ('shrine', 24.5, 28.0),
+SCENES = [('portrait', 3.2, 4.5), ('zaeef', 4.5, 6.54), ('nojawab', 6.54, 9.9), ('hadith', 9.9, 14.3), ('hasan', 14.3, 19.0),
+          ('chanda', 19.0, 22.5), ('research', 22.5, 24.6), ('shrine', 24.6, 28.0),
           ('cover:fatawa', 28.0, 35.3), ('cover:nasb', 35.3, 37.8), ('cover:mizan', 37.8, 40.06),
-          ('page41', 40.06, 51.06), ('cover:nasb', 51.06, 54.0), ('page218', 54.0, 65.06),
-          ('cover:mizan', 65.06, 70.06), ('page416', 70.06, 78.86), ('portrait', 78.86, VO_DUR + 0.5)]
+          ('page41', 40.06, 48.06), ('narm', 48.06, 51.06), ('cover:nasb', 51.06, 54.0), ('page218', 54.0, 62.4), ('chain', 62.4, 65.06),
+          ('cover:mizan', 65.06, 70.06), ('page416', 70.06, 73.3), ('teen', 73.3, 76.1), ('dhoka', 76.1, 78.86),
+          ('hawale', 78.86, 81.8), ('portrait', 81.8, 84.1), ('live', 84.1, 88.98), ('ghumana', 88.98, 91.6), ('share', 91.6, VO_DUR + 0.5)]
 SC = [('hook', 0.0, INS), ('clip', INS, INS + CL)] + [(k, T(a), T(b)) for k, a, b in SCENES]
 SC[-1] = (SC[-1][0], SC[-1][1], TOTAL + 1)
 CUTS = [s[1] for s in SC[1:]] + [INS + 11.0]
 
 PICS = {'portrait': 'mufti hassan raza yaldram oppnet person.jpeg', 'shrine': 'barelvi founder ahmed raza.jpeg',
         'cover:fatawa': 'fatawa rizvya.jpeg', 'cover:nasb': 'Nasb ur raiya.jpeg', 'cover:mizan': 'meezan ut tidal.jpeg',
-        'page41': 'fatawa rizvya pg 41.jpeg', 'page218': 'Nasb ur raiya pg 218.jpeg', 'page416': 'mezaan ut tidal pg 416.jpeg'}
-HANDS = {'page41': [(624, 304, 64, 65)], 'page218': [(8, 282, 64, 47), (526, 622, 62, 46)], 'page416': [(504, 704, 76, 57)]}
+        'page41': 'fatawa rizvya pg 41.jpeg', 'hadith': 'hadees ibn masood tirmzi 257.jpeg', 'page218': 'Nasb ur raiya pg 218.jpeg', 'page416': 'mezaan ut tidal pg 416.jpeg'}
+HANDS = {'page41': [(624, 304, 64, 65)], 'page218': [(8, 282, 64, 47), (526, 622, 62, 46)], 'page416': [(504, 704, 76, 57)], 'hadith': [(706, 435, 0, 50, 50)]}
 
 def ease_out(x): return R4.ease_out(x)
 def smooth(x): x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
@@ -97,7 +100,7 @@ def pic(key):
         rows = np.where(im.mean(axis=(1, 2)) > 28)[0]; im = im[:rows.max() + 1]
     im = cv2.resize(im, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)
     im = R4.sharpen(im, 0.6)
-    im = R4.grade(im, 'ref' if key.startswith(('page', 'cover')) else 'me') if not key.startswith('page') else im
+    im = R4.grade(im, 'ref' if key.startswith(('cover',)) else 'me') if not key.startswith('page') and key != 'hadith' else im
     h, w = im.shape[:2]
     # blurred cover background (stage size)
     s = max(1080 / w, 1080 / h); b = cv2.resize(im, (int(w * s) + 1, int(h * s) + 1), interpolation=cv2.INTER_AREA)
@@ -111,8 +114,8 @@ def warp_pic(key, cx, cy, ws, bar=None):
     im, bg = pic(key); h, w = im.shape[:2]
     if bar is not None:
         hi, p = bar
-        hx, hy, hw, hh = [v * 2 for v in HANDS[key][hi]]
-        ly = hy + hh // 2; bh = 34
+        hd = HANDS[key][hi]; hx, hy, hw, hh = [v * 2 for v in hd[:4]]
+        ly = hy + hh // 2; bh = hd[4] * 2 if len(hd) > 4 else 34
         right = hx > w / 2
         if right: x1 = hx - 6; x0 = int(x1 - (x1 - int(0.05 * w)) * p)
         else: x0 = hx + hw + 6; x1 = int(x0 + (int(0.95 * w) - x0) * p)
@@ -144,8 +147,8 @@ def keyframes(kfs, lt):
 def pic_stage(kind, lt, dur):
     im, _ = pic(kind); h, w = im.shape[:2]
     fit = max(h, w) * 1.07
-    if kind.startswith('page'):
-        hs = HANDS[kind]
+    if kind.startswith('page') or kind == 'hadith':
+        hs = HANDS[kind]; zt0, zt1, bt = {'page41': (0.8, 1.9, 2.4), 'page416': (0.3, 1.1, 1.5), 'hadith': (0.5, 1.4, 1.8)}.get(kind, (0.8, 1.9, 2.4))
         if kind == 'page218':
             c1y, c2y = (hs[0][1] + hs[0][3] / 2) * 2, (hs[1][1] + hs[1][3] / 2) * 2; ws = 0.90 * w; x1, x2 = 0.46 * w, 0.54 * w
             sw = 59.6 - 54.0  # phase1 length (vo)
@@ -154,11 +157,12 @@ def pic_stage(kind, lt, dur):
             bars = [(2.3, 0, lt - 2.3), (sw + 1.4, 1, lt - sw - 1.4)]
         else:
             cy = (hs[0][1] + hs[0][3] / 2) * 2; ws = 0.90 * w; xx = 0.54 * w
-            kf = [(0, w / 2, h / 2, fit), (0.8, w / 2, h / 2, fit * 0.97), (1.9, xx, cy, ws), (dur, xx, cy, ws * 0.95)]
-            bars = [(2.4, 0, lt - 2.4)]
+            if kind == 'hadith': ws = 1.0 * w; xx = 0.5 * w
+            kf = [(0, w / 2, h / 2, fit), (zt0, w / 2, h / 2, fit * 0.97), (zt1, xx, cy, ws), (dur, xx, cy, ws * 0.95)]
+            bars = [(bt, 0, lt - bt)]
         bar = None
         for st, hi, el in bars:
-            if el >= 0: bar = (hi, smooth(el / 1.1))
+            if el >= 0: bar = (hi, smooth(el / 0.9))
         cx, cy2, ws2 = keyframes(kf, lt)
         return warp_pic(kind, cx, cy2, ws2, bar)
     # covers / portraits / shrine: pop in then slow push
@@ -186,6 +190,17 @@ class Clip:
 CLIP = None
 
 # ---------------- compose ----------------
+ICONS = {'zaeef': IC.scene_zaeef, 'nojawab': IC.scene_nojawab, 'hasan': IC.scene_hasan, 'chanda': IC.scene_chanda,
+         'research': IC.scene_research, 'narm': IC.scene_narm, 'chain': IC.scene_chain, 'teen': IC.scene_teen,
+         'dhoka': IC.scene_dhoka, 'live': IC.scene_live, 'ghumana': IC.scene_ghumana, 'share': IC.scene_share}
+_cov = []
+def hawale_covers():
+    if not _cov:
+        for k in ('cover:fatawa', 'cover:nasb', 'cover:mizan'):
+            _cov.append(cv2.imread(V + 'pics/' + PICS[k]))
+        _cov.append(cv2.imread(V + 'pics/' + PICS['hadith']))
+    return _cov
+
 def scene_of(t):
     for s in SC:
         if t < s[2]: return s
@@ -204,6 +219,10 @@ def compose(t):
         sq = clip_stage(CLIP.at(lt), 1.0 + 0.07 * lt / dur + punch)
     elif kind == 'clipface':
         sq = (clip_stage(CLIP.at(CL - 0.4), 1.02 + 0.06 * lt / dur + punch) * 0.8).astype(np.uint8)
+    elif kind in ICONS:
+        sq = ICONS[kind](lt, dur)
+    elif kind == 'hawale':
+        sq = IC.scene_hawale(lt, dur, hawale_covers())
     else:
         sq = pic_stage(kind, lt, dur)
     canvas = R4.bg_from(sq)
@@ -234,7 +253,7 @@ def compose(t):
         R4.blend_scaled(canvas, hk, 540 + shake, 175, sc, al)
     # CTA at the end
     ct = T(85.5)
-    if t >= ct:
+    if ct <= t < T(91.6):
         d_ = t - ct; sc = R4.back(d_ / 0.35) * (1 + 0.04 * math.sin(d_ * 6))
         L = R4.sticker_layer('SHARE KAREIN', Y, DK); R4.blend_scaled(canvas, L, 540, 175, sc, 1.0)
     # flash at cuts

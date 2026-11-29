@@ -85,3 +85,10 @@ v9 = v8 + sound effects (sfx.py -> sfx.wav, mixed -13dB, ducked by voice)
 - Portrait pic (blue turban) is NOT the man in the clip; shown unlabeled.
 - Output: ready/video_12_tirmizi_hasan.mp4 (28.4 MiB), HQ 66 MiB 1440x2560 master ready/video_12_tirmizi_hasan_HQ.mp4 (releases blocked in this session type).
 - Used inputs moved to assets/pics and assets/clips.
+
+## v12b (2026-11-29): same video, more visuals (user feedback: "frames kam hain")
+- Added expose_video/icons5.py: hand-drawn animated icon scenes (no emoji font): ZAEEF stamp, jawab-nahi bubble, HASAN stamp+tick, CHANDA box/coins/notes/bags, RESEARCH magnifier+X, SAKHT->NARM meter, broken chain (KAMZOR SANAD + MAUZU stamp), 3 KAMZORIYAN, DHOKA warning, hawale fan, LIVE YOUTUBE, BAATEIN GHUMANA, SHARE.
+- New real image: assets/pics/hadees ibn masood tirmzi 257.jpeg (zoom + highlight on "Imam Tirmizi kehte hain ... hasan" line).
+- Render pipeline unchanged (render5.py, V5 work dir with oppAB.mp4 + pics/). Old clips/VO/locations deleted from repo on user's request (oppAB must be re-cut from a new source if re-rendering).
+- Delivered ONLY via GitHub ready/ (not chat) to save credits: ready/video_12_tirmizi_hasan.mp4 (28.5 MiB) and _HQ.mp4 (65 MiB).
+- User rule: after each video delete old locations.txt/videos/voiceovers; keep images in assets/pics.
