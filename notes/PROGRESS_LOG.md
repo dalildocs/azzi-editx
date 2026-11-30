@@ -102,3 +102,9 @@ v9 = v8 + sound effects (sfx.py -> sfx.wav, mixed -13dB, ducked by voice)
 - Captions Roman Urdu, Whisper-small + justtranscribe dono ka agree; timing Whisper phrase-level (andaza), c2 ke beech ka hissa (qabr mein taqatein) aur c1 ke aakhri 0.3 s uncaptioned.
 - Output 36 s: ready/video_13_molvi_jahil_dost.mp4 (27 MiB) + _HQ.mp4 (48 MiB, 1440x2560). Source 576p/720p hone se HD asli nahi.
 - Whisper model ab bhi GitHub release (sherpa-onnx asr-models) se curl ho jata hai (640 MB, ~1 min).
+
+## v13b (2026-12-01): user feedback
+- Title c3 par naam: "Barelvi firqay ke Mufti Sammar Attari" (user ka diya naam; source clip par label "Mufti Samar abbas" tha - mismatch, user se confirm). "galiyon wali sarkar" wala jumla NAHI lagaya (kisi naam wale shakhs par saboot ke baghair ilzam).
+- Logo ab frame ke beech (y~1490, alpha .24, size 130), chehre/aankhon se neeche (anti-chori).
+- Molvi par 1.8 s freeze: dimaag se line -> PROCESSING box, progress bar 99% par atka, "Not responding...", RGB glitch, hang buzz + error beeps (r13.py D=1.8).
+- HD: cas sharpen + crf 13 (HQ 70 MiB, 1440x2560); source phir bhi 576p-720p, asli HD nahi. Total 37.8 s.
