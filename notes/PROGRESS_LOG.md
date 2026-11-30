@@ -94,3 +94,11 @@ v9 = v8 + sound effects (sfx.py -> sfx.wav, mixed -13dB, ducked by voice)
 - User rule: after each video delete old locations.txt/videos/voiceovers; keep images in assets/pics.
 
 ## Cleanup (2026-11-29): videos ready/ se hata di (user ne download kar li), SKILL_azzi.md aur __pycache__ hata diye, .gitignore add, README mein naye rules. Note: .git history ~247 MB (purani videos); history rewrite sirf user ki ijazat se.
+
+## v13 (2026-12-01): expose "jis baat par jahil kaha, dost ne wohi kahi" (reply_video/r13.py)
+- Inputs (locations.txt): bandicam 21-19-39 7-13 s (larke ka sawal), bandicam 21-21-13 3.04-9.04 (molvi ka jawab), rewind animation, ssstik 19-29 s, WhatsApp 12-23 s (dost ki baat). User: NASHEED NAHI, funny SFX; crop chehre par; grading; awaz balance.
+- Naya renderer reply_video/r13.py: pure ffmpeg + numpy (python3 -I r13.py WORK CLIPDIR stage1|cap|dbg|mux). Clips pehle ffmpeg se CFR cut (c1..c4.mp4). Funny SFX numpy se: record scratch, tape rewind sweep, dun-dun-duuun, boing, pop, sad trombone. Final loudnorm -14 LUFS.
+- Crops: screen-recording clips player area x238 y208 991x556; boy/molvi ke liye wide shot par 400px square crop; c3 576 square top; c4 360 square (x285,y400) taake dusre channel ka logo/naam crop se bahar rahe (source par burned "What!!" overlay rehta hai).
+- Captions Roman Urdu, Whisper-small + justtranscribe dono ka agree; timing Whisper phrase-level (andaza), c2 ke beech ka hissa (qabr mein taqatein) aur c1 ke aakhri 0.3 s uncaptioned.
+- Output 36 s: ready/video_13_molvi_jahil_dost.mp4 (27 MiB) + _HQ.mp4 (48 MiB, 1440x2560). Source 576p/720p hone se HD asli nahi.
+- Whisper model ab bhi GitHub release (sherpa-onnx asr-models) se curl ho jata hai (640 MB, ~1 min).
