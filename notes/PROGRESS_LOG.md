@@ -108,3 +108,4 @@ v9 = v8 + sound effects (sfx.py -> sfx.wav, mixed -13dB, ducked by voice)
 - Logo ab frame ke beech (y~1490, alpha .24, size 130), chehre/aankhon se neeche (anti-chori).
 - Molvi par 1.8 s freeze: dimaag se line -> PROCESSING box, progress bar 99% par atka, "Not responding...", RGB glitch, hang buzz + error beeps (r13.py D=1.8).
 - HD: cas sharpen + crf 13 (HQ 70 MiB, 1440x2560); source phir bhi 576p-720p, asli HD nahi. Total 37.8 s.
+- v13c: logo chehre par aa raha tha (user ne bataya) -> ab stage ke neeche wale kinare par (y~1722, size 110, alpha .28), chehre/dadhi se door. Lesson: logo kabhi stage ke andar chehre/dadhi/aankhon par nahi; border par rakho.

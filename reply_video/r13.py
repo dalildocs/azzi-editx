@@ -106,7 +106,7 @@ def stage2(src=f'', outp=None, ss=None, frames=None):
     layers.append(f"drawtext=fontfile={FONT}:text='99%':fontsize=44:fontcolor=white:x=1000:y=252:enable='between(t,{a+1.1},{b})'")
     layers.append(f"drawtext=fontfile={FONT}:text='Not responding...':fontsize=54:fontcolor=red:x=(w-text_w)/2:y=360:enable='between(t,{a+1.2},{b})'")
     # logo once, centred in the middle of the frame (anti-theft), low alpha
-    layers.append(f"drawtext=fontfile={FONT}:text='Azzi Editx':fontsize=130:fontcolor=white@0.24:borderw=3:bordercolor=white@0.10:x=(w-text_w)/2:y=1490-text_h/2")
+    layers.append(f"drawtext=fontfile={FONT}:text='Azzi Editx':fontsize=110:fontcolor=white@0.28:borderw=3:bordercolor=white@0.10:x=(w-text_w)/2:y=1722-text_h/2")
     vf = ','.join(layers)
     return vf
 
